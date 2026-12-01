@@ -1,0 +1,5 @@
+/bidly
+*.exe
+*.test
+*.out
+.env
