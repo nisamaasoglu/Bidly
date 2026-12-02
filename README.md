@@ -25,6 +25,15 @@ curl -X POST localhost:8080/bid -d '{
 | A campaign matches and beats the floor | `200` with a bid response |
 | No campaign qualifies | `204 No Content` |
 | Malformed JSON, missing `id` or `imp` | `400 Bad Request` |
+| Evaluation misses the `tmax` deadline | `204 No Content` |
+
+Each impression is evaluated in its own goroutine. The request deadline is `tmax` (default 100 ms) minus a 10 ms network reserve.
+
+## Test
+
+```bash
+go test -race ./...
+```
 
 ## Structure
 
@@ -38,7 +47,8 @@ internal/server    HTTP handlers
 ## Roadmap
 
 - [x] `/bid` endpoint with campaign matching
-- [ ] Per-request deadlines (`tmax`) with context and goroutines
-- [ ] Unit and load tests
+- [x] Per-request deadlines (`tmax`) with context and goroutines
+- [x] Unit tests
+- [ ] Load tests
 - [ ] Redis-backed budget and frequency capping
 - [ ] Docker image and CI
